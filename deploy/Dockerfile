@@ -3,7 +3,7 @@
 # isolated-vm 7 ships prebuilt binaries for Node 24/26 (glibc and musl), so no compiler
 # toolchain is needed.
 # Base images are pinned by digest; Dependabot (docker ecosystem) proposes digest bumps.
-FROM node:26-trixie-slim@sha256:e6bedef217677b276c591795e169840edd9096dbf13f29df8ef8d1856b8820bc AS build
+FROM node:26-trixie-slim@sha256:d1bc497dd8ceb2b022365a924f667bca16d1cfe64079911ede70f426a8346818 AS build
 WORKDIR /app
 
 # Node 25+ no longer bundles corepack; install the pnpm that package.json "packageManager" pins.
@@ -28,7 +28,7 @@ RUN pnpm prune --prod
 # ---- Docs: the documentation site (site/, Astro Starlight), served at /docs ---------------
 # Its own pnpm root and lockfile. The build reads docs/sdk-reference.md and examples/*.js, and
 # its link check reads package.json and .github/workflows/release.yml.
-FROM node:26-trixie-slim@sha256:e6bedef217677b276c591795e169840edd9096dbf13f29df8ef8d1856b8820bc AS docs
+FROM node:26-trixie-slim@sha256:d1bc497dd8ceb2b022365a924f667bca16d1cfe64079911ede70f426a8346818 AS docs
 WORKDIR /repo
 RUN npm install -g --ignore-scripts pnpm@12.21.0
 COPY site/package.json site/pnpm-lock.yaml site/pnpm-workspace.yaml ./site/
@@ -43,10 +43,10 @@ RUN cd site && pnpm build
 # ---- Deno: the process-isolated sandbox for authenticated HTTP serving ------
 # Authenticated HTTP runs execute only in a Deno subprocess (never in the server process).
 # Pinned by digest, the same build as uspto-mcp-server.
-FROM denoland/deno:bin-2.9.8@sha256:b507583d3c68ba69f3ed2ce5969ae5b8b70f43421c781279c7aea06435263543 AS deno
+FROM denoland/deno:bin-2.9.9@sha256:74bca2de49326b26819757c96ba4f88a1dc38e4e63e02793a34891a5f5e704b9 AS deno
 
 # ---- Runtime stage ---------------------------------------------------------
-FROM node:26-trixie-slim@sha256:e6bedef217677b276c591795e169840edd9096dbf13f29df8ef8d1856b8820bc AS runtime
+FROM node:26-trixie-slim@sha256:d1bc497dd8ceb2b022365a924f667bca16d1cfe64079911ede70f426a8346818 AS runtime
 WORKDIR /app
 
 RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates dumb-init \
