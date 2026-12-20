@@ -43,7 +43,7 @@ RUN cd site && pnpm build
 # ---- Deno: the process-isolated sandbox for authenticated HTTP serving ------
 # Authenticated HTTP runs execute only in a Deno subprocess (never in the server process).
 # Pinned by digest, the same build as uspto-mcp-server.
-FROM denoland/deno:bin-2.9.8@sha256:b507583d3c68ba69f3ed2ce5969ae5b8b70f43421c781279c7aea06435263543 AS deno
+FROM denoland/deno:bin-2.9.9@sha256:74bca2de49326b26819757c96ba4f88a1dc38e4e63e02793a34891a5f5e704b9 AS deno
 
 # ---- Runtime stage ---------------------------------------------------------
 FROM node:26-trixie-slim@sha256:e6bedef217677b276c591795e169840edd9096dbf13f29df8ef8d1856b8820bc AS runtime
