@@ -89,7 +89,7 @@
     "zod": "^4.6.7"
   },
   "optionalDependencies": {
-    "isolated-vm": "^7.0.2"
+    "isolated-vm": "^7.0.3"
   },
   "devDependencies": {
     "@anthropic-ai/mcpb": "2.1.2",
